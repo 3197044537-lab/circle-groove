@@ -2,12 +2,15 @@
 
 **把你的声音做成会转的节拍。** 一个纯前端的 3D 圆盘鼓点编辑器：每个圆盘是一段时间、每条音轨是一圈发光的圆环，拨动顶点就是节拍；音色可以用内置合成鼓，**也可以用你自己上传的鼓声 / 音效 / 节拍音频**。
 
-[![在线体验](https://img.shields.io/badge/在线体验-circle--groove.surge.sh-5fd0ff?style=flat-square)](https://circle-groove.surge.sh)
+[![在线体验（GitHub Pages）](https://img.shields.io/badge/在线体验-3197044537--lab.github.io%2Fcircle--groove-5fd0ff?style=flat-square)](https://3197044537-lab.github.io/circle-groove/)
+[![备用线路（Surge）](https://img.shields.io/badge/备用线路-circle--groove.surge.sh-ffb26b?style=flat-square)](https://circle-groove.surge.sh)
+[![GitHub](https://img.shields.io/badge/GitHub-3197044537--lab%2Fcircle--groove-24292f?style=flat-square&logo=github)](https://github.com/3197044537-lab/circle-groove)
 ![版本](https://img.shields.io/badge/version-v0.9.0-ffb26b?style=flat-square)
 ![无后端](https://img.shields.io/badge/纯前端-无需后端-7ff5d0?style=flat-square)
 ![许可](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-> **在线体验：<https://circle-groove.surge.sh>** —— 打开浏览器就能用，不上传服务器、不需要安装或启动任何东西。
+> **在线体验：<https://3197044537-lab.github.io/circle-groove/>**（GitHub Pages，主站；备用线路：<https://circle-groove.surge.sh>）
+> —— 打开浏览器就能用，不上传服务器、不需要安装或启动任何东西。源码在 [GitHub](https://github.com/3197044537-lab/circle-groove)。
 
 ![CircleGroove：我的音色 + 用上传的音频建的两条音轨（手拨 + 按节拍铺点）](docs/screenshots/17-tone-tracks.png)
 
@@ -58,7 +61,11 @@ npm run preview    # 预览构建产物：http://127.0.0.1:4178/
 npm test           # 单元测试（vitest，85 项）
 ```
 
-部署就是静态文件：把 `dist/` 放到任何静态托管（GitHub Pages / Cloudflare Pages / Surge / Netlify / 自己的 Nginx）。`vite.config.ts` 里 `base: './'`，因此放在任何子路径都行。仓库自带 GitHub Pages workflow（`.github/workflows/pages.yml`），推到 `main` 后在仓库 Settings → Pages 选 GitHub Actions 即可得到 `https://<user>.github.io/circle-groove/`。
+部署就是静态文件：把 `dist/` 放到任何静态托管（GitHub Pages / Cloudflare Pages / Surge / Netlify / 自己的 Nginx）。`vite.config.ts` 里 `base: './'`，因此放在任何子路径都行。
+
+**当前在线地址**：
+- GitHub Pages（主站，自动部署）：<https://3197044537-lab.github.io/circle-groove/> —— `.github/workflows/pages.yml` 在每次推送到 `main` 时构建并发布，Pages 已设为 GitHub Actions 模式。
+- Surge（备用线路）：<https://circle-groove.surge.sh>。
 
 ### 端到端测试（可选）
 
@@ -117,7 +124,7 @@ circle-groove/
 - ❌ 自动识别（把整首歌自动切成鼓点 / 分轨）：按钮、摘要、本地识别服务都已下线，界面不再调用 `analyzer/`；代码仅作为历史实验保留（其依赖很重，**不要**按它去装 Python 环境，除非你想研究识别）。
 - ❌ 云同步 / 账号 / 多人协作。
 - ❌ 音高/变速处理：上传的音色按原速播放，不变调、不拉伸；每个音色只保留前 1 秒。
-- ❌ 自定义域名（当前站点是 `circle-groove.surge.sh`，GitHub Pages 地址见 workflow）。
+- ❌ 自定义域名（当前是两个免费托管地址：GitHub Pages 主站 + Surge 备用；没有绑定自己的域名）。
 
 ## 已知限制
 
@@ -129,7 +136,9 @@ circle-groove/
 
 ## 参与 / 反馈
 
-欢迎提 Issue（Bug 模板 / 功能建议模板）或 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [行为准则](CODE_OF_CONDUCT.md)。提交前请跑 `npm test` 与 `npm run build`；改了交互请跑 `scripts/e2e.mjs`。
+- 仓库：<https://github.com/3197044537-lab/circle-groove>
+- 欢迎提 [Issue](https://github.com/3197044537-lab/circle-groove/issues/new/choose)（Bug 模板 / 功能建议模板）或 PR，见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [行为准则](CODE_OF_CONDUCT.md)。提交前请跑 `npm test` 与 `npm run build`；改了交互请跑 `scripts/e2e.mjs`。
+- 发行版记录：[Releases](https://github.com/3197044537-lab/circle-groove/releases)（v0.9.0）。
 
 ## 历史与许可
 
