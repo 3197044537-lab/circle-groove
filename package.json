@@ -1,0 +1,22 @@
+{
+  "name": "circle-groove",
+  "private": true,
+  "version": "0.9.0",
+  "description": "CircleGroove — 圆环律动：把你的音频做成 3D 圆盘鼓点音轨（纯前端，无需后端）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5178 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4178 --strictPort",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "latest",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

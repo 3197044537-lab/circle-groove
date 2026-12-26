@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%235fd0ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23ffb26b'/%3E%3C/svg%3E" />
+    <title>CircleGroove · 圆环律动</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" aria-label="3D 圆盘舞台"></div>
+
+      <header id="topbar">
+        <div class="brand">
+          <span class="brand-mark">◎</span>
+          <div>
+            <div class="brand-name">CircleGroove</div>
+            <div class="brand-sub">圆环律动 · 3D 圆柱鼓点</div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="btn-play" class="btn-play" data-action="toggle-play" title="播放 / 暂停（空格）">▶</button>
+          <label class="inline-field"><span>BPM</span><input id="bpm-input" type="number" min="40" max="240" step="0.1" data-action="bpm" value="120" /></label>
+          <label class="check" title="播放时触发合成鼓声（与加载的音频互不影响）"><input type="checkbox" id="chk-sound" data-action="sound-on" checked /> 鼓声</label>
+          <button class="btn" data-action="import-audio" title="加载本地音频（本地解码播放）">♫ 音频</button>
+          <button class="btn" id="btn-upload-tone" data-action="upload-tone" title="上传你自己的音频当音色：鼓声 / 音效 / 短节拍 loop（wav / mp3 / ogg / m4a…）→ 用它建一条音轨">♫ 上传音色</button>
+          <span id="audio-name" class="audio-name">未加载音频 · 手动 BPM</span>
+        </div>
+        <div class="tools">
+          <label class="check" title="播放进入下一段时，相机会丝滑地滑到正在播放的圆盘"><input type="checkbox" id="chk-follow" data-action="follow-playhead" checked /> 跟随播放</label>
+          <button class="btn icon" data-action="undo" id="btn-undo" title="撤销（Ctrl+Z）">↶</button>
+          <button class="btn icon" data-action="redo" id="btn-redo" title="重做（Ctrl+Y）">↷</button>
+          <button class="btn" data-action="export-project" title="导出工程 JSON（Ctrl+S）">导出</button>
+          <button class="btn" data-action="import-project" title="导入工程 JSON">导入</button>
+          <button class="btn" data-action="new-project" title="重置为默认 4 段工程">新建</button>
+          <button class="btn icon" data-action="help" title="帮助与快捷键">?</button>
+        </div>
+      </header>
+
+      <div id="filebar" data-testid="filebar" aria-label="文件栏"></div>
+
+      <aside id="panel-left" class="panel" aria-label="圆盘与模板"></aside>
+      <aside id="panel-right" class="panel" aria-label="轨道与提示"></aside>
+      <footer id="statusbar"></footer>
+
+      <div id="toast" role="status"></div>
+
+      <div id="help-overlay" class="overlay hidden">
+        <div class="help-card">
+          <h2>CircleGroove 怎么玩</h2>
+          <ul>
+            <li><b>编辑 = 单独一盘，播放 = 圆柱</b>：暂停时只显示当前盘，镜头拉近，上下盘互不遮挡；点 ▶ 播放，各盘平滑收拢成圆柱，镜头拉远；暂停又回到单盘。暂停时点左侧列表或 <kbd>↑</kbd>/<kbd>↓</kbd> 切盘——立即切换，没有过渡等待。</li>
+            <li><b>圆盘 = 一段时间</b>：按左边列表顺序播——这一盘走完一圈（这段结束），自动轮到下一盘。每盘的时长（几拍）、步数、大小（半径）、<b>本盘音量</b>都能单独调。</li>
+            <li><b>一条形状 = 一个功能环</b>：盘里没有装饰环、没有圆柱骨架；每加一条形状轨，就为它画一条功能环（半径 = 该形状的基准圈）。从左边<b>形状库</b>拖进圆盘（落点方向 = 起点），或点一下加到当前盘。沿功能环向外 / 向内拨顶点 = 改力度（不会多出音）。</li>
+            <li><b>颜色只跟音色走</b>：底鼓橙、军鼓黄、拍手粉、闭镲青、开镲青绿、嗵鼓紫、边击白；调色已去掉。换音色会立刻试听，颜色和功能环同步变。</li>
+            <li><b>拖动顶点</b>：改出现时机（吸附步进网格，按住 <kbd>Alt</kbd> 拖到小数步），拖远/拖近改力度。多个顶点叠在一起时，先点左侧轨道选中它再拖。</li>
+            <li><b>双击盘面空白</b>：加一个顶点；<b>右键顶点</b>：删点。右侧「− 边 / ＋ 边 / 变成线段」就地改多边形边数；「整体旋转」拖任意角度或 ±15°；线段两端始终对径。</li>
+            <li><b>播放头 = 低调的扫描光针</b>：只在正在播放的那一盘上出现，从段首（正上方）扫到段缘，扫满一圈就换盘；扫过的顶点亮起并触发音色。打开「跟随播放」时，进入下一段自动切盘、相机丝滑滑下去。</li>
+            <li><b>视角</b>：左键拖空白 = 旋转；<b>右键 / 中键 / Shift+左键拖空白 = 上下平移视角</b>；滚轮 = 缩放。</li>
+            <li><b>音色 / 形状 / 圆盘库</b>：「＋ 存为形状」把当前轨轮廓存进形状库；「＋ 存当前盘」把整盘存进圆盘库，以后点一下就能整盘放进任意工程。</li>
+            <li><b>快捷键</b>：<kbd>空格</kbd> 播放/暂停 · <kbd>↑</kbd>/<kbd>↓</kbd> 切层 · <kbd>Ctrl+Z</kbd> 撤销 · <kbd>Ctrl+Y</kbd> 重做 · <kbd>Ctrl+S</kbd> 导出工程</li>
+          </ul>
+          <p class="dim">v0.9：自动识别音轨已停用。改为「我的音色」：顶栏「♫ 上传音色」上传你自己的鼓声 / 音效 / 节拍音频 → 在左侧「我的音色」里点「＋ 建轨 · 自己布点」（然后双击盘面空白处加点）或「♪ 按它的节拍铺点」。你上传的音频就是这条音轨的声音，随工程保存，刷新后仍在。</p>
+          <div class="help-foot"><button class="btn" data-action="close-help">知道了</button></div>
+        </div>
+      </div>
+
+      <input id="file-audio" type="file" accept="audio/*" hidden />
+      <input id="file-tone" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac,.webm" multiple hidden />
+      <input id="file-project" type="file" accept=".json,application/json" hidden />
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

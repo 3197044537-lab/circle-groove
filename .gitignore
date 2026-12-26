@@ -1,0 +1,21 @@
+node_modules/
+dist/
+shots/
+.preview.log
+*.log
+.DS_Store
+
+# local/private caches (analyzer is kept as an archive only, not shipped)
+.venv/
+analyzer/.venv/
+analyzer/vendor/
+analyzer/cache/
+analyzer/tests/*.wav
+__pycache__/
+*.pyc
+*.result.json
+
+# editors
+.vscode/
+.idea/
+*.local

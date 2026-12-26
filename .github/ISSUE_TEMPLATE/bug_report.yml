@@ -1,0 +1,45 @@
+name: 🐞 Bug 报告
+description: 报告一个可以复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量写清浏览器、复现步骤和期望结果；截图/录屏很有帮助。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际看到的现象（报错信息、截图更好）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 https://circle-groove.surge.sh
+        2. 上传 xxx.wav
+        3. 点「＋ 建轨 · 自己布点」
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望的结果
+    validations:
+      required: false
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: 浏览器与版本 / 系统（如 Chrome 143 / Windows 11）
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充
+      description: 控制台报错、是否刷新后仍出现、使用的音频文件类型等
+    validations:
+      required: false

@@ -1,0 +1,12 @@
+# CircleGroove analyzer (Python 3.12). torch / torchaudio are installed separately from the CPU wheel index (see setup.ps1).
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+beat-this>=1.0
+# ADTOF drum transcription (adtof-pytorch) is not on PyPI: setup.ps1 installs it from ./vendor/ADTOF-pytorch_extract/ADTOF-pytorch-main
+# (it brings librosa + pretty_midi; model weights ship inside the package, 3.6 MB)
+librosa>=0.10
+pretty_midi>=0.2.9
